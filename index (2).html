@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>معالجة الدفع</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111; /* خلفية البوابة */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      color: #eee;
+    }
+
+    .logo {
+      width: 150px;
+      margin-bottom: 40px;
+      filter: brightness(0) invert(1);
+    }
+
+    /* أيقونة تحميل (3 نقاط نابضة) */
+    .dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      background: #ffcc00;
+      border-radius: 50%;
+      animation: bounce 1.2s infinite;
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.8); }
+      40% { transform: scale(1.2); }
+    }
+
+    .loading-text {
+      margin-top: 25px;
+      font-size: 18px;
+      color: #ccc;
+    }
+
+    .message {
+      position: fixed;
+      top: -100px;
+      left: 0;
+      right: 0;
+      background: #d32f2f;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 16px;
+      transition: top 0.6s ease;
+      z-index: 9999;
+    }
+
+    .message.show {
+      top: 0;
+    }
+  </style>
+</head>
+<body>
+  <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Stake_logo.svg" alt="Logo">
+  
+  <!-- أيقونة تحميل احترافية -->
+  <div class="dots">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <div class="loading-text">جارٍ معالجة الدفع...</div>
+
+  <div id="errorMessage" class="message">تم رفض المعاملة – الطريقة غير صالحة</div>
+
+  <script>
+    let counter = 0;
+    let interval = setInterval(() => {
+      counter++;
+
+      if (counter === 9) {
+        document.getElementById("errorMessage").classList.add("show");
+      }
+
+      if (counter === 13) {
+        clearInterval(interval);
+        window.location.href = "https://bdjdudh.github.io/pay/";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
